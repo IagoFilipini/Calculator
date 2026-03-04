@@ -2,7 +2,25 @@ let n1 = 0;
 let n2 = 0;
 let op;
 
-
+function operate(op) {
+    switch (op) {
+        case '+':
+            add();
+            break;
+        case '-':
+            subtract();
+            break;
+        case '*':
+            multiply();
+            break;
+        case '/':
+            divide();
+            break;
+        default:
+            console.log("Not a valid operation!");
+            break;
+    }
+}
 
 function add(n1, n2) {
     return n1 + n2;
