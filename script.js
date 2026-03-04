@@ -1,43 +1,43 @@
-let n1 = 0;
-let n2 = 0;
-let op;
+let n1 = "";
+let n2 = "";
+let op = "";
+const display = document.querySelector("#display");
+const buttons = document.querySelectorAll("button");
 
-function operate(op) {
-    switch (op) {
-        case '+':
-            add();
-            break;
-        case '-':
-            subtract();
-            break;
-        case '*':
-            multiply();
-            break;
-        case '/':
-            divide();
-            break;
-        default:
-            console.log("Not a valid operation!");
-            break;
+buttons.forEach(button => {
+    button.addEventListener("click", (event) => {
+        const value = event.target.textContent;
+
+        if (!isNaN(value)) {
+            if (!op) {
+                n1 += value;
+                display.value = n1;
+            } else {
+                n2 += value;
+                display.value = n2;
+            }
+        } else if (value === "CE") {
+            n1 = "";
+            n2 = "";
+            op = "";
+            display.value = "";
+        } else if (value === "=") {
+            const result = operate(op, Number(n1), Number(n2));
+            display.value = result;
+            n1 = result.toString();
+            n2 = "";
+            op = "";
+        } else {
+            op = value;
+        }
+    });
+});
+
+function operate(operator, a, b) {
+    switch (operator) {
+        case '+': return a + b;
+        case '-': return a - b;
+        case '*': return a * b;
+        case '/': return b === 0 ? "Erro" : a / b;
     }
 }
-
-function add(n1, n2) {
-    return n1 + n2;
-}
-console.log(add(5, 4));
-
-function subtract(n1, n2) {
-    return n1 - n2;
-}
-console.log(subtract(5, 4));
-
-function multiply(n1, n2) {
-    return n1 * n2;
-}
-console.log(multiply(5, 4));
-
-function divide(n1, n2) {
-    return n1 / n2;
-}
-console.log(divide(5, 4));
